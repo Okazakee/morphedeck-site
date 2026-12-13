@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MorpheDeck — Patch once. Stay patched.</title>
+<meta name="description" content="MorpheDeck is the self-hosted control deck for Morphe. It watches versions, rebuilds your patched Android apps every month, signs them and delivers the APK to your phone.">
+<meta name="theme-color" content="#05070c">
+<meta property="og:title" content="MorpheDeck — Patch once. Stay patched.">
+<meta property="og:description" content="Self-hosted Morphe patch control. Monthly rebuilds, signed APKs, Telegram delivery.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="MorpheDeck home">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 2.8 29.2 16 16 29.2 2.8 16Z" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <path d="M16 16h13.2L16 29.2Z" fill="currentColor"/>
+      </svg>
+      <span>MORPHE<span class="thin">DECK</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#deck">The deck</a>
+      <a href="https://github.com/Okazakee/patchdeck" rel="noopener">Source</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="pill"><i class="dot"></i> self-hosted</span>
+      <a class="btn primary" href="#deploy">Deploy</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">:: <b>Morphe</b> patch control · self-hosted ::</div>
+        <h1>PATCH ONCE.<br><span class="accent">STAY PATCHED.</span></h1>
+        <p class="lede">MorpheDeck keeps your patched Android apps alive. It watches versions, rebuilds with <b>Morphe</b> every month, signs the APK and ships it to your phone — while you sleep.</p>
+        <div class="actions">
+          <a class="btn primary" href="#deploy">Deploy the deck</a>
+          <a class="btn" href="#how">How it works</a>
+        </div>
+        <div class="install">
+          <span class="sigil">$</span>
+          <code id="cmd">docker compose up -d</code>
+          <button type="button" data-copy="cmd">copy</button>
+        </div>
+        <div class="facts">
+          <div class="fact"><b>Any</b><span>Morphe-supported app</span></div>
+          <div class="fact"><b>Monthly</b><span>fingerprint-aware builds</span></div>
+          <div class="fact"><b>Signed</b><span>your keystore</span></div>
+          <div class="fact"><b>Telegram</b><span>delivery built in</span></div>
+        </div>
+      </div>
+
+      <div class="frame" aria-hidden="true">
+        <div class="frame-bar">
+          <span class="lights"><i></i><i></i><i></i></span>
+          <span>morphedeck / live deck</span>
+          <span class="tag">v1.0</span>
+        </div>
+        <div class="frame-body">
+          <span class="hud tl"><i class="dot cyan"></i> patches <span class="k">armed</span></span>
+          <img class="art" src="assets/hero-deck-color.png" alt="Isometric stack of patched app layers, rendered in 1-bit dithering">
+          <span class="hud br">next build <span class="k">01 jan · 04:00</span></span>
+          <span class="scan"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span><b>MORPHE</b> patches</span><span>·</span><span>PIKO</span><span>·</span><span>DE-VANCED</span><span>·</span><span>HEVAL</span><span>·</span><span>V4N1X</span><span>·</span><span>KONDRATJEV</span><span>·</span><span>IPTV</span><span>·</span>
+      <span><b>MORPHE</b> patches</span><span>·</span><span>PIKO</span><span>·</span><span>DE-VANCED</span><span>·</span><span>HEVAL</span><span>·</span><span>V4N1X</span><span>·</span><span>KONDRATJEV</span><span>·</span><span>IPTV</span><span>·</span>
+    </div>
+  </div>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">// 01 — workflow</div>
+          <h2>Three moves. Then silence.</h2>
+        </div>
+        <p>No scripts, no cron files, no manual downloads. The deck does the maintenance.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">01</div>
+          <h3>Connect</h3>
+          <p>Add the apps you already patch. MorpheDeck reads the patch catalog and resolves the newest version each source can support.</p>
+        </div>
+        <div class="step">
+          <div class="n">02</div>
+          <h3>Arm</h3>
+          <p>Choose patches, options and delivery. Set the schedule to monthly, pick a time, trust the sources you care about.</p>
+        </div>
+        <div class="step">
+          <div class="n">03</div>
+          <h3>Ship</h3>
+          <p>Every run downloads the APK, merges split bundles, applies Morphe, signs with your keystore and delivers the build to Telegram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">// 02 — capabilities</div>
+          <h2>Built for the unglamorous part.</h2>
+        </div>
+        <p>Version resolution, split APKs, signing and retries — the work nobody wants to do by hand.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/></svg>
+          <h3>Morphe-native</h3>
+          <p>Wraps the official Morphe CLI. Add any GitHub, GitLab or local patch source — third-party sources stay inert until you trust them.</p>
+        </div>
+        <div class="feature">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+          <h3>Split-APK surgery</h3>
+          <p>Base + config splits are merged into a stock universal APK with APKEditor before patching. No un-installable v7a fragments.</p>
+        </div>
+        <div class="feature">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 15h3"/></svg>
+          <h3>Monthly autopilot</h3>
+          <p>A scheduler rebuilds on the first of the month. Fingerprints skip builds when nothing changed, so the queue stays honest.</p>
+        </div>
+        <div class="feature">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M22 3L11 14"/><path d="M22 3l-7 19-4-8-8-4 19-7z"/></svg>
+          <h3>Delivery that finishes</h3>
+          <p>Signed artifacts go straight to Telegram, with a persistent delivery ledger so a restart never uploads the same build twice.</p>
+        </div>
+        <div class="feature">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l2.4 5.2L20 9l-4 4.3.9 6L12 16.6 7.1 19.3 8 13.3 4 9l5.6-.8L12 3z"/></svg>
+          <h3>Your key, your builds</h3>
+          <p>APKs are re-signed with the keystore you control, so the next monthly build installs cleanly over the last one.</p>
+        </div>
+        <div class="feature">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+          <h3>One container</h3>
+          <p>SQLite, a REST API and this dashboard. Runs on a Raspberry Pi next to Morphe, on your own network, with no cloud in between.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="deck">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="kicker">// 03 — the deck</div>
+          <h2>Every app, one glance.</h2>
+        </div>
+        <p>Installed build against the latest compatible version, patches applied, next run — in a single board.</p>
+      </div>
+      <div class="deck-shot">
+        <img src="assets/deck.png" alt="MorpheDeck dashboard showing app profiles, versions and scheduled builds">
+      </div>
+      <div class="swipe-hint">swipe to explore the deck →</div>
+    </div>
+  </section>
+
+  <section class="cta" id="deploy">
+    <div class="wrap">
+      <div class="kicker">// 04 — deploy</div>
+      <h2>Your apps. Your keys.<br>Your deck.</h2>
+      <p>Point it at a patch source, let it run on the first of the month, and stop rebuilding by hand.</p>
+      <div class="install">
+        <span class="sigil">$</span>
+        <code id="cmd2">docker compose up -d</code>
+        <button type="button" data-copy="cmd2">copy</button>
+      </div>
+      <div class="actions" style="justify-content:center;margin-top:1.4rem">
+        <a class="btn" href="https://github.com/Okazakee/patchdeck" rel="noopener">Read the source</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MORPHEDECK · BUILT ON MORPHE</span>
+    <div class="links">
+      <a href="https://github.com/Okazakee/patchdeck" rel="noopener">GitHub</a>
+      <a href="#how">Docs</a>
+      <a href="#deploy">Deploy</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaimer">MorpheDeck is an independent project. It is not affiliated with, endorsed by, or sponsored by the Morphe project. Morphe is the patching framework this deck wraps.</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el ? el.textContent.trim() : '';
+      var done = function () { var old = btn.textContent; btn.textContent = 'copied'; setTimeout(function () { btn.textContent = old; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, done); }
+      else { done(); }
+    });
+  });
+</script>
+</body>
+</html>
