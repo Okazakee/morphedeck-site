@@ -166,11 +166,8 @@ h1 .accent { color: var(--cyan); }
 .frame-bar .lights i:nth-child(3) { background: var(--green); border-color: var(--green); }
 .frame-bar .tag { margin-left: auto; color: var(--cyan); }
 .frame-body { position: relative; padding: clamp(1rem, 3vw, 2rem); overflow: hidden; }
-.frame-body .art {
-  width: 100%; aspect-ratio: 3 / 2;
-  background: linear-gradient(158deg, #c8fbff 0%, #5fe6f2 42%, #7b83ff 100%);
-  -webkit-mask: url(assets/hero-deck.png) center / contain no-repeat;
-  mask: url(assets/hero-deck.png) center / contain no-repeat;
+.frame-body img.art {
+  width: 100%; height: auto; display: block;
   filter: drop-shadow(0 18px 44px rgba(95, 230, 242, .16));
 }
 .frame-body .scan {
