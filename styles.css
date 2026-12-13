@@ -44,13 +44,10 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+html { background-color: #05070c; }
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(1100px 620px at 78% -12%, rgba(95, 230, 242, .10), transparent 60%),
-    radial-gradient(900px 560px at 8% 4%, rgba(139, 124, 255, .08), transparent 62%),
-    var(--bg);
   color: var(--ink);
   font-family: var(--mono);
   font-size: 15px;
@@ -65,9 +62,11 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
+    radial-gradient(1100px 620px at 78% -12%, rgba(95, 230, 242, .10), transparent 60%),
+    radial-gradient(900px 560px at 8% 4%, rgba(139, 124, 255, .08), transparent 62%),
     linear-gradient(to right, rgba(95, 230, 242, .055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(95, 230, 242, .055) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-size: auto, auto, 48px 48px, 48px 48px;
   mask-image: radial-gradient(85% 75% at 50% 20%, #000 0%, transparent 100%);
   z-index: 0;
 }
