@@ -8,10 +8,15 @@ No build step: `index.html`, `styles.css` and `assets/` are uploaded as-is with 
 
 ## Deploy
 
+Push to `main`: GitHub Actions (`.github/workflows/pages.yml`) builds the static bundle and deploys it to Cloudflare Pages. The workflow uses the repo secret `CLOUDFLARE_API_TOKEN` (a Pages:Write-only token) and the repo variable `CLOUDFLARE_ACCOUNT_ID`.
+
+Manual deploy from a checkout:
+
 ```bash
-CLOUDFLARE_API_TOKEN=$(cat ~/hermes-workspace/.secrets/cf_ops_token) \
+mkdir -p dist && cp index.html styles.css .nojekyll dist/ && cp -r assets dist/
+CLOUDFLARE_API_TOKEN=$(cat ~/hermes-workspace/.secrets/morphedeck_pages_token) \
 CLOUDFLARE_ACCOUNT_ID=12db9c0128aeac79ce011329c9098822 \
-npx wrangler pages deploy . --project-name=morphedeck --branch=main
+npx wrangler@4 pages deploy dist --project-name=morphedeck --branch=main
 ```
 
 ## Local preview
